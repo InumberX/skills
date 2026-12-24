@@ -53,11 +53,11 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-      # min-release-age を実際に適用するには npm 11.6 以降が必要。Node 24 に同梱
+      # min-release-age を実際に適用するには npm 11.6 以降が必要。Node 26 に同梱
       # される npm がこれを満たす。.npmrc の設定だけでは古い npm は素通しになる。
       - uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          node-version: "26"
           cache: npm
       - name: Install dependencies
         run: npm ci
