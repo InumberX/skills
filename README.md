@@ -156,4 +156,4 @@ Node の依存は文章検査のためだけにあり、スキル本体は Markd
 
 検査対象の glob は `.markdownlint-cli2.jsonc` の `globs`、`package.json` の `lint-text`、`scripts/validate_text.py` の `TARGETS` の3箇所にある。textlint は対象を設定ファイルに書けないため一元化できていない。**対象を変えるときは3箇所そろえる。** 揃っていないと、そのツールだけ検査せずに成功として通る。
 
-`.npmrc` の `min-release-age=1` により、依存を追加・更新するときに公開から1日経過したパッケージのみが選ばれる。**効くのは手元で `npm install` / `npm update` を実行するときだけ**で、そこに npm 11.6 以降が要る（Node 24 に同梱されるものが該当する）。CI が実行する `npm ci` はロックファイルの内容をそのまま入れるため、公開日を再確認しない。
+`.npmrc` の `min-release-age=1` により、依存を追加・更新するときに公開から1日経過したパッケージのみが選ばれる。**効くのは手元で `npm install` / `npm update` を実行するときだけ**で、そこに npm 11.6 以降が要る（Node 26 に同梱されるものが該当する）。CI が実行する `npm ci` はロックファイルの内容をそのまま入れるため、公開日を再確認しない。
