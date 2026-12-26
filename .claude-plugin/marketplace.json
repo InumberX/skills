@@ -8,7 +8,7 @@
     {
       "name": "inumberx-skills",
       "source": "./",
-      "description": "全スキルを一括導入する全部入りプラグイン(create-branch / create-pr / create-skill / hand-off-context / investigate-failure / recall-review-feedback / record-lesson / refine-request / rename-or-delete / review-pr / set-up-agent-rules / verify-completion / write-commit)。review-pr にはフレームワーク/プラットフォーム由来のセキュリティ観点、汎用の観点(rules/code/comments.md・rules/a11y/disclosure.md)とレビューの進め方(rules/process.md)も同梱する。個別に選びたい場合は各スキル名のプラグインを使う。",
+      "description": "全スキルを一括導入する全部入りプラグイン(create-branch / create-pr / create-skill / hand-off-context / investigate-failure / recall-review-feedback / record-lesson / refine-request / rename-or-delete / review-pr / set-up-agent-rules / update-prs-after-merge / verify-completion / write-commit)。review-pr にはフレームワーク/プラットフォーム由来のセキュリティ観点、汎用の観点(rules/code/comments.md・rules/a11y/disclosure.md)とレビューの進め方(rules/process.md)も同梱する。個別に選びたい場合は各スキル名のプラグインを使う。",
       "author": {
         "name": "InumberX"
       },
@@ -28,7 +28,7 @@
     {
       "name": "create-pr",
       "source": "./skills/create-pr",
-      "description": "PR 作成の作業フロー(ベース判定 → push 前の確認 → 差分集約と Issue の実装方針の更新 → テンプレ検出 → 作成)。別種の作業の分け方、同じ箇所に触る PR の重ね方、1 本マージした後の残りの PR の更新、複数リポジトリへの横展開も扱う。タイトル・本文の文面規約は write-commit に委譲する。",
+      "description": "PR 作成の作業フロー(ベース判定 → push 前の確認 → 差分集約と Issue の実装方針の更新 → テンプレ検出 → 作成)。別種の作業の分け方、同じ箇所に触る PR の重ね方、複数リポジトリへの横展開も扱う。タイトル・本文の文面規約は write-commit に委譲する。",
       "author": {
         "name": "InumberX"
       },
@@ -124,6 +124,16 @@
       },
       "category": "development",
       "tags": ["claude-md", "agents-md", "conventions", "workflow"]
+    },
+    {
+      "name": "update-prs-after-merge",
+      "source": "./skills/update-prs-after-merge",
+      "description": "PR を 1 本マージした後、同じベースに向いた残りの PR を最新のベースに追従させる手順(対象の洗い出し → 取り込み → push 前の確認 → ベースの付け替えの確認 → 報告)。残りの PR はマージしない。",
+      "author": {
+        "name": "InumberX"
+      },
+      "category": "development",
+      "tags": ["git", "pull-request", "github", "workflow"]
     },
     {
       "name": "verify-completion",
