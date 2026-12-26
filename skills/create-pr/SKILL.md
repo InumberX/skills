@@ -1,6 +1,6 @@
 ---
 name: create-pr
-description: "Open a pull request following these projects' conventions — determine the base branch, check the push target and run the project's checks before pushing, assemble the diff (and bring the linked issue's implementation-plan comment in line with it, with the user's confirmation), write a prefix-style title and a body that fills the repo's PR template (or the standard checklist when none exists), then create it via the GitHub MCP tools. Also covers splitting mixed work into separate PRs, stacking PRs that touch the same lines, and rolling the same change out to several repositories. Use when the user asks to create, open, or raise a pull request. Message/body wording conventions come from the write-commit skill."
+description: "Open a pull request following these projects' conventions — determine the base branch, check the push target and run the project's checks before pushing, assemble the diff (and bring the linked issue's implementation-plan comment in line with it, with the user's confirmation), write a prefix-style title and a body that fills the repo's PR template (or the standard checklist when none exists), then create it via the GitHub MCP tools. Also covers splitting mixed work into separate PRs, stacking PRs that touch the same lines, and rolling the same change out to several repositories. Use when the user asks to create, open, or raise a pull request. Also use when one of the user's pull requests has been merged, or the user asks to merge one, while other open pull requests target the same base — to bring each remaining one up to date and re-run the type check and tests before it is merged, even when GitHub shows it as mergeable. Message/body wording conventions come from the write-commit skill."
 ---
 
 # create-pr
@@ -11,6 +11,7 @@ Pull Request を作成する**手順**を担うスキル。タイトル・本文
 
 - 「PR を作って」「PR を出して」「プルリク作成して」と依頼された
 - 変更を PR として起票する作業を求められた
+- 自分の PR がマージされた（「#N をマージした」と伝えられた、マージを頼まれた）とき、同じベースに向いたほかの PR がまだ開いている
 
 PR 作成の依頼はまず本スキルが受け、タイトル・本文の**文面は `write-commit` を呼び出して**組み立てる（本スキルは手段、`write-commit` は文面）。
 
@@ -29,6 +30,7 @@ PR 作成の依頼はまず本スキルが受け、タイトル・本文の**文
 | --- | --- |
 | push する前（毎回読む） | `rules/before-push.md` |
 | ブランチに別種の作業が混ざっている、同じ箇所に触る PR を並行して出す、同じ変更を複数のリポジトリへ入れる | `rules/split-and-stack.md` |
+| PR を 1 本マージした、またはマージを頼まれたとき、同じベースに向いた PR が残っている | `rules/split-and-stack.md` の「1 本マージしたら、残りの PR を更新する」 |
 
 ## 手順
 
@@ -91,4 +93,4 @@ PR 作成の依頼はまず本スキルが受け、タイトル・本文の**文
 - プロジェクトに PR テンプレートが追加されたら、手順 7 の検出が自動的に拾う。**本ファイルにテンプレ本文をコピーしない**（テンプレはリポジトリ側が正）。
 - ベースブランチ・ラベル・レビュー必須人数などの固有運用は本ファイルに書かず、対象プロジェクトの `AGENTS.md` に置く。
 - push 前の確認や PR の分け方に観点を足すときは、まず既存の `rules/before-push.md` / `rules/split-and-stack.md` に追記できないかを検討する。ファイルを増やしたら、「参照ファイルの選択」の表にも行を足す。
-- 作成後の自動化（レビュー依頼、CI 監視、auto-merge）まで面倒を見るなら、別タスクのスキルに切り出す（本スキルは「作成」で完結させる）。
+- 作成後の自動化（レビュー依頼、CI 監視、auto-merge）まで面倒を見るなら、別タスクのスキルに切り出す（本スキルは「作成」で完結させる）。例外は、1 本マージした後に残りの PR を更新する手順で、PR の重ね方と切り離せないため `rules/split-and-stack.md` に置いている。PR を作るときだけ発動すると、マージの時点でこの手順が読まれず、後続の PR がコンフリクトや型エラーを抱えたまま残るため、description にマージ時の発動条件を書いている。
