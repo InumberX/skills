@@ -8,12 +8,22 @@
     {
       "name": "inumberx-skills",
       "source": "./",
-      "description": "全スキルを一括導入する全部入りプラグイン(create-branch / create-pr / create-skill / hand-off-context / investigate-failure / recall-review-feedback / record-lesson / refine-request / rename-or-delete / review-pr / set-up-agent-rules / verify-completion / write-commit)。review-pr にはフレームワーク/プラットフォーム由来のセキュリティ観点、汎用の観点(rules/code/comments.md・rules/a11y/disclosure.md)とレビューの進め方(rules/process.md)も同梱する。個別に選びたい場合は各スキル名のプラグインを使う。",
+      "description": "全スキルを一括導入する全部入りプラグイン(add-permission-check / create-branch / create-pr / create-skill / hand-off-context / investigate-failure / recall-review-feedback / record-lesson / refine-request / rename-or-delete / review-pr / set-up-agent-rules / verify-completion / write-commit)。review-pr にはフレームワーク/プラットフォーム由来のセキュリティ観点、汎用の観点(rules/code/comments.md・rules/a11y/disclosure.md)とレビューの進め方(rules/process.md)も同梱する。個別に選びたい場合は各スキル名のプラグインを使う。",
       "author": {
         "name": "InumberX"
       },
       "category": "development",
       "tags": ["bundle", "all", "workflow", "conventions"]
+    },
+    {
+      "name": "add-permission-check",
+      "source": "./skills/add-permission-check",
+      "description": "権限・プランによる制限を足す・変えるときの手順。実装の前に「主体 × 操作」の許可表を作って合意し、判定関数の呼び出し元を洗い出し、判定を各 loader / action / エンドポイントに置き、テストを許可表から作る。",
+      "author": {
+        "name": "InumberX"
+      },
+      "category": "development",
+      "tags": ["authorization", "security", "testing", "workflow"]
     },
     {
       "name": "create-branch",
