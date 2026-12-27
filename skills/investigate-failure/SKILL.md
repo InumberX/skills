@@ -24,7 +24,7 @@ description: "Find the cause of a failure before changing code — a red CI run,
 | 状況 | 参照ファイル |
 | --- | --- |
 | CI の失敗 | `rules/ci.md` |
-| アプリの挙動の不具合（表示されない、値が違う、特定の環境でだけ起きる、インストールの失敗） | `rules/app.md` |
+| アプリの挙動の不具合（表示されない、値が違う、保存しても反映されない、特定の環境でだけ起きる、インストールの失敗） | `rules/app.md` |
 | 変更の前後で速度や件数を比べる | `rules/measure.md` |
 
 ## 手順
