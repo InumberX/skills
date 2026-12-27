@@ -8,7 +8,7 @@
     {
       "name": "inumberx-skills",
       "source": "./",
-      "description": "全スキルを一括導入する全部入りプラグイン(add-permission-check / configure-sentry / create-branch / create-pr / create-skill / hand-off-context / investigate-failure / recall-review-feedback / record-lesson / refine-request / rename-or-delete / review-pr / set-up-agent-rules / update-dependencies / update-prs-after-merge / verify-completion / write-commit)。review-pr にはフレームワーク/プラットフォーム由来のセキュリティ観点、汎用の観点(rules/code/comments.md・rules/a11y/disclosure.md)とレビューの進め方(rules/process.md)も同梱する。個別に選びたい場合は各スキル名のプラグインを使う。",
+      "description": "全スキルを一括導入する全部入りプラグイン(add-permission-check / configure-sentry / create-branch / create-pr / create-skill / hand-off-context / implement-llm-feature / investigate-failure / recall-review-feedback / record-lesson / refine-request / rename-or-delete / review-pr / set-up-agent-rules / update-dependencies / update-prs-after-merge / verify-completion / write-commit)。review-pr にはフレームワーク/プラットフォーム由来のセキュリティ観点、汎用の観点(rules/code/comments.md・rules/a11y/disclosure.md)とレビューの進め方(rules/process.md)も同梱する。個別に選びたい場合は各スキル名のプラグインを使う。",
       "author": {
         "name": "InumberX"
       },
@@ -74,6 +74,16 @@
       },
       "category": "development",
       "tags": ["handoff", "context", "codex", "workflow"]
+    },
+    {
+      "name": "implement-llm-feature",
+      "source": "./skills/implement-llm-feature",
+      "description": "アプリの中で LLM を呼ぶ機能（要約、抽出、入力欄の候補、対話）を作る・直すときの手順。出力の項目と画面の対応表、項目を指定した整形の指示、内部の印と表示名の対応、小さく保つスキーマ、停止の理由の確認、実際の文言でのエラーの判定、待ちの上限を扱い、実際のモデルの応答 1 件で確かめる。",
+      "author": {
+        "name": "InumberX"
+      },
+      "category": "development",
+      "tags": ["llm", "ai", "workflow"]
     },
     {
       "name": "investigate-failure",
