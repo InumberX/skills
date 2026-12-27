@@ -1,6 +1,6 @@
 ---
 name: implement-llm-feature
-description: "Build or change an app feature that calls an LLM — summaries, extraction, suggested values for form fields, or chat — so that its output is complete and fits the screen: map each output field to the input it fills one to one before writing the prompt and schema, keep a structured-output schema small enough for the provider to compile, accept a result only after checking the stop reason was not the token limit (thinking counts toward it), scope formatting instructions to the fields they apply to, pass display names alongside internal IDs and check one real model response for leftover IDs, match provider errors against messages actually observed, and give every wait on the model or an agent run a time limit and a way out. Use when the user asks to add, fix, or tune an AI or LLM feature in an app, write or change a prompt or JSON schema for structured outputs, says an AI summary or suggestion is cut off, wrong, or filled into the wrong field, or says a chat or agent run hangs."
+description: "Build or change an app feature that calls an LLM — summaries, extraction, suggested values for form fields, or chat — so that its output is complete and fits the screen: map each output field to the input it fills one to one before writing the prompt and schema, keep a structured-output schema small enough for the provider to compile, accept a result only after checking the stop reason was not the token limit (thinking often counts toward it), scope formatting instructions to the fields they apply to, pass display names alongside internal IDs and check one real model response for leftover IDs, match provider errors against messages actually observed, and give every wait on the model or an agent run a time limit and a way out. Use when the user asks to add, fix, or tune an AI or LLM feature in an app, write or change a prompt or JSON schema for structured outputs, says an AI summary or suggestion is cut off, wrong, or filled into the wrong field, or says a chat or agent run hangs."
 ---
 
 # implement-llm-feature
@@ -59,7 +59,7 @@ LLM の機能の手戻りは、偽の応答を使うテストが通った後に�
 
 ## 実際のモデルでの確認
 - モデル・入力: <使ったモデルと、入力の種類>
-- 停止の理由: <end_turn など>
+- 停止の理由: <end_turn / stop など>
 - 確かめたこと: <項目の対応、内部の印が残っていないこと>
 ```
 
