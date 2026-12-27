@@ -8,7 +8,7 @@
     {
       "name": "inumberx-skills",
       "source": "./",
-      "description": "全スキルを一括導入する全部入りプラグイン(add-permission-check / create-branch / create-pr / create-skill / hand-off-context / investigate-failure / recall-review-feedback / record-lesson / refine-request / rename-or-delete / review-pr / set-up-agent-rules / update-dependencies / update-prs-after-merge / verify-completion / write-commit)。review-pr にはフレームワーク/プラットフォーム由来のセキュリティ観点、汎用の観点(rules/code/comments.md・rules/a11y/disclosure.md)とレビューの進め方(rules/process.md)も同梱する。個別に選びたい場合は各スキル名のプラグインを使う。",
+      "description": "全スキルを一括導入する全部入りプラグイン(add-permission-check / configure-sentry / create-branch / create-pr / create-skill / hand-off-context / investigate-failure / recall-review-feedback / record-lesson / refine-request / rename-or-delete / review-pr / set-up-agent-rules / update-dependencies / update-prs-after-merge / verify-completion / write-commit)。review-pr にはフレームワーク/プラットフォーム由来のセキュリティ観点、汎用の観点(rules/code/comments.md・rules/a11y/disclosure.md)とレビューの進め方(rules/process.md)も同梱する。個別に選びたい場合は各スキル名のプラグインを使う。",
       "author": {
         "name": "InumberX"
       },
@@ -24,6 +24,16 @@
       },
       "category": "development",
       "tags": ["authorization", "security", "testing", "workflow"]
+    },
+    {
+      "name": "configure-sentry",
+      "source": "./skills/configure-sentry",
+      "description": "Sentry を入れる・設定を変える・届いたイベントを読むときの手順。ランタイムと captureException の送信経路を先に洗い出し、environment の届き方と既定値、共有設定の上書き、送信前のイベントでテストしたノイズフィルタと伏せ字、送信量の実測を扱う。",
+      "author": {
+        "name": "InumberX"
+      },
+      "category": "development",
+      "tags": ["sentry", "monitoring", "security", "workflow"]
     },
     {
       "name": "create-branch",
